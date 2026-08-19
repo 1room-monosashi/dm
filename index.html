@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6efe4">
+<title>ワンルームのモノサシ｜売る？持つ？を数字で判断</title>
+<meta name="description" content="ワンルームマンションを売る・持つ・待つ。査定額ではなく、ローン返済後の手残りで判断するための相談ページです。">
+<style>
+:root{
+  --paper:#f6efe4;
+  --paper2:#fffaf3;
+  --white:#fff;
+  --ink:#171714;
+  --muted:#68645e;
+  --orange:#f25a2b;
+  --orange2:#ffb95c;
+  --orange-soft:#fff0dc;
+  --mint:#cdebe4;
+  --mint2:#a9ddd3;
+  --line:#22211f;
+  --soft-line:#ded6ca;
+  --shadow:#e4d8c9;
+}
+*{box-sizing:border-box}
+html,body{margin:0;max-width:100%;overflow-x:hidden}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic","YuGothic","Noto Sans JP",sans-serif;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  letter-spacing:.01em;
+}
+a{text-decoration:none;color:inherit}
+img,svg{display:block;max-width:100%;height:auto}
+.wrap{width:min(1100px,calc(100% - 42px));margin:0 auto}
+.section{padding:84px 0}
+.center{text-align:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1.8px solid var(--ink);background:#fff;border-radius:999px;
+  padding:7px 12px;font-size:11px;font-weight:900;
+}
+.eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.kicker{font-size:12px;color:var(--orange);font-weight:900;letter-spacing:.08em}
+.heading{
+  margin:14px 0 14px;font-size:clamp(34px,5.2vw,58px);
+  line-height:1.25;letter-spacing:-.045em;font-weight:900;
+}
+.heading .mark,.hero h1 .mark,.final-card h2 .mark{position:relative;display:inline-block;z-index:1}
+.heading .mark:after,.hero h1 .mark:after,.final-card h2 .mark:after{
+  content:"";position:absolute;left:-2px;right:-2px;bottom:4px;height:13px;
+  background:var(--orange2);opacity:.52;border-radius:999px;z-index:-1;
+}
+.lead{max-width:760px;margin:0 auto;color:var(--muted);font-size:17px;line-height:1.9}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:58px;padding:12px 24px;border-radius:999px;
+  font-size:15px;font-weight:900;border:2px solid var(--ink);
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-phone{background:var(--orange);color:#fff;box-shadow:0 6px 0 var(--ink)}
+.btn-line{background:#fff;color:var(--ink);box-shadow:0 6px 0 var(--mint2)}
+.btn-dark{background:var(--ink);color:#fff;box-shadow:0 6px 0 var(--orange)}
+.micro{font-size:11px;color:#7a746d;margin-top:11px}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:34px 0 68px;background:var(--paper)}
+.hero:before{content:"";position:absolute;left:-80px;top:170px;width:240px;height:240px;border-radius:50%;background:#ffe0aa;opacity:.6}
+.hero:after{content:"";position:absolute;right:-100px;bottom:-100px;width:280px;height:280px;border-radius:50%;background:var(--mint);opacity:.7}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.08fr .92fr;gap:58px;align-items:center;min-height:680px}
+.hero-copy{min-width:0}
+.hero .brand{font-size:13px;font-weight:900;letter-spacing:.07em;margin:22px 0 8px}
+.hero h1{margin:0;font-size:clamp(44px,6.5vw,74px);line-height:1.08;letter-spacing:-.055em;font-weight:900}
+.hero h1 small{display:block;font-size:.38em;letter-spacing:-.02em;margin-bottom:8px;line-height:1.5}
+.hero .desc{max-width:700px;margin:22px 0 0;color:#5d5a54;font-size:17px;line-height:1.95}
+.hero .desc strong{color:var(--ink)}
+.trust-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.trust-chip{background:#fff;border:1.7px solid var(--ink);border-radius:999px;padding:6px 10px;font-size:11px;font-weight:850}
+.hero-card{background:#fff;border:2px solid var(--ink);border-radius:26px;padding:20px;box-shadow:12px 12px 0 var(--orange2);transform:rotate(1deg)}
+.hero-card-inner{background:#fffaf3;border-radius:18px;padding:26px;min-height:460px;position:relative;overflow:hidden}
+.hero-card-inner:before{content:"";position:absolute;right:-50px;top:-50px;width:150px;height:150px;border-radius:50%;background:var(--mint)}
+.hero-card .small{font-size:10px;color:#7d6f60;font-weight:900;letter-spacing:.1em;position:relative;z-index:2}
+.hero-card h3{font-size:30px;line-height:1.3;letter-spacing:-.03em;margin:16px 0 18px;position:relative;z-index:2}
+.hero-card h3 span{color:var(--orange)}
+.choice-list{display:grid;gap:10px;position:relative;z-index:2}
+.choice{display:flex;align-items:center;gap:12px;background:#fff;border:1.8px solid var(--ink);border-radius:16px;padding:14px 15px;font-size:13px;font-weight:900}
+.choice .num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--mint);font-size:11px}
+.hero-qr{margin-top:18px;border-top:1px dashed #cfc6bb;padding-top:16px;display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:center;position:relative;z-index:2}
+.hero-qr img{width:92px;border:1.5px solid var(--ink);border-radius:12px;background:#fff;padding:5px}
+.hero-qr b{display:block;font-size:13px}
+.hero-qr span{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+
+/* TICKER */
+.ticker{background:var(--ink);color:#fff;overflow:hidden;padding:11px 0;font-size:11px;font-weight:850;white-space:nowrap}
+.ticker-track{display:inline-block;padding-left:18px}.ticker-track i{font-style:normal;color:var(--orange2);margin:0 8px}
+
+/* WHY */
+.rate-card{max-width:900px;margin:34px auto 0;background:#fff;border:2px solid var(--ink);border-radius:24px;padding:28px;box-shadow:8px 8px 0 var(--shadow)}
+.rate-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center}
+.rate-box{background:#fff8ef;border:1.8px solid var(--ink);border-radius:18px;padding:22px;text-align:center}
+.rate-box.dark{background:var(--ink);color:#fff}
+.rate-year{font-size:11px;font-weight:850;color:#77716a}.rate-box.dark .rate-year{color:#c9c3bb}
+.rate-num{font-size:48px;line-height:1.05;font-weight:900;margin-top:8px;letter-spacing:-.04em}
+.rate-arrow{font-size:34px;font-weight:900;color:var(--orange)}
+.rate-note{font-size:11px;color:#77716a;margin-top:15px;line-height:1.7}
+.rate-callout{margin-top:20px;background:var(--mint);border:1.8px solid var(--ink);border-radius:16px;padding:18px 20px;text-align:left}
+.rate-callout b{display:block;font-size:18px;margin-bottom:3px}.rate-callout p{margin:0;color:#464541;font-size:13px}
+
+/* CHECK */
+.check-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:30px}
+.check-card{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:24px 20px;box-shadow:5px 5px 0 var(--shadow);text-align:left}
+.check-card.dark{background:var(--ink);color:#fff;box-shadow:5px 5px 0 var(--orange)}
+.check-card .tag{font-size:10px;font-weight:900;color:var(--orange);margin-bottom:8px}.check-card.dark .tag{color:var(--orange2)}
+.check-card h3{font-size:22px;margin:0 0 8px}.check-card p{font-size:13px;color:var(--muted);margin:0}.check-card.dark p{color:#d9d3cb}
+.check-result{max-width:860px;margin:18px auto 0;background:var(--mint);border:2px solid var(--ink);border-radius:18px;padding:18px 20px;font-weight:850}
+
+/* FOUR FACTORS */
+.factor-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:30px}
+.factor{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:24px;box-shadow:5px 5px 0 var(--shadow);text-align:left}
+.factor .index{display:inline-flex;background:var(--orange-soft);color:#a75f28;border-radius:999px;padding:5px 9px;font-size:10px;font-weight:900}
+.factor h3{font-size:21px;margin:10px 0 7px}.factor p{font-size:13px;color:var(--muted);margin:0}
+.factor.emphasis{background:var(--ink);color:#fff;box-shadow:5px 5px 0 var(--orange)}.factor.emphasis p{color:#d8d2ca}.factor.emphasis .index{background:var(--orange2);color:var(--ink)}
+
+/* VOICES */
+.voice-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:28px}.voice-head .lead{text-align:left;margin:0}
+.voice-count{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:12px 16px;min-width:118px;text-align:center;box-shadow:4px 4px 0 var(--shadow)}
+.voice-count strong{font-size:26px;display:block;line-height:1}.voice-count span{font-size:9px;color:#77716a;font-weight:850}
+.voice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.voice{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:21px;box-shadow:5px 5px 0 var(--shadow);text-align:left}
+.voice.dark{background:var(--ink);color:#fff;box-shadow:5px 5px 0 var(--orange)}
+.voice .meta{display:inline-flex;background:var(--orange-soft);color:#a35f29;border-radius:999px;padding:5px 8px;font-size:9px;font-weight:900;margin-bottom:10px}.voice.dark .meta{background:var(--orange2);color:var(--ink)}
+.voice strong{display:block;font-size:17px;line-height:1.55;margin-bottom:8px}.voice p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.85}.voice.dark p{color:#d9d3cc}
+
+/* LINE */
+.line-section{background:#fff8ef}
+.line-box{display:grid;grid-template-columns:.9fr 1.1fr;gap:38px;align-items:center;margin-top:32px}
+.line-qr-card{background:#fff;border:2px solid var(--ink);border-radius:24px;padding:22px;box-shadow:8px 8px 0 var(--mint2);text-align:center}
+.line-qr-card img{width:min(260px,80%);margin:0 auto;border-radius:18px}
+.line-qr-card .qr-title{font-size:15px;font-weight:900;margin-top:12px}.line-qr-card .qr-note{font-size:11px;color:var(--muted);margin-top:4px}
+.line-copy h3{font-size:34px;line-height:1.35;letter-spacing:-.035em;margin:0 0 12px}.line-copy p{color:var(--muted);margin:0;font-size:14px}
+.flow{display:grid;gap:10px;margin-top:18px}.flow-item{display:grid;grid-template-columns:36px 1fr;gap:11px;align-items:start;background:#fff;border:1.6px solid var(--ink);border-radius:15px;padding:13px 14px}.flow-num{width:30px;height:30px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900}.flow-item b{font-size:13px}.flow-item span{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+
+/* COMPANY */
+.company-grid{display:grid;grid-template-columns:260px 1fr;gap:38px;align-items:center;margin-top:30px}
+.company-logo{background:#fff;border:2px solid var(--ink);border-radius:22px;padding:20px;box-shadow:7px 7px 0 var(--shadow)}
+.company-copy h3{font-size:34px;margin:0 0 10px;letter-spacing:-.035em}.company-copy p{font-size:14px;color:var(--muted);margin:0}.company-data{margin-top:14px;font-size:12px;color:#5f5b55;line-height:1.8}
+
+/* FINAL */
+.final{background:var(--mint);padding:76px 0 94px;position:relative;overflow:hidden}.final:before{content:"";position:absolute;right:-100px;top:-90px;width:270px;height:270px;border-radius:50%;background:#ffe0a7;opacity:.7}
+.final-card{position:relative;z-index:2;max-width:900px;margin:0 auto;background:#fff;border:2px solid var(--ink);border-radius:28px;padding:42px 34px;text-align:center;box-shadow:10px 10px 0 var(--orange2)}
+.final-card h2{font-size:clamp(34px,5vw,56px);line-height:1.3;letter-spacing:-.04em;margin:12px 0}
+.final-card p{max-width:690px;margin:0 auto;color:var(--muted);font-size:15px}.final-card .actions{justify-content:center}
+.footer{background:var(--ink);color:#aaa49b;padding:30px 0 90px;font-size:11px}.footer a{color:var(--orange2);text-decoration:underline}
+
+/* STICKY */
+.sticky{display:none;position:fixed;left:0;right:0;bottom:0;z-index:99;background:rgba(246,239,228,.97);backdrop-filter:blur(10px);border-top:2px solid var(--ink);padding:8px;gap:7px}.sticky .btn{min-height:46px;padding:8px 10px;font-size:12px;box-shadow:none}.sticky .btn-phone{flex:1.7}.sticky .btn-line{flex:1}
+
+@media(max-width:880px){
+  .hero-grid,.line-box,.company-grid{grid-template-columns:1fr}
+  .hero{padding-top:24px}.hero-grid{min-height:auto;padding:20px 0 10px;gap:34px}.hero-card{max-width:620px}
+  .check-grid{grid-template-columns:1fr}.voice-grid{grid-template-columns:1fr 1fr}.factor-grid{grid-template-columns:1fr 1fr}
+  .company-logo{max-width:260px}.company-grid{gap:26px}
+}
+@media(max-width:620px){
+  .wrap{width:calc(100% - 32px)}.section{padding:54px 0}
+  .eyebrow{font-size:9px}.hero .brand{font-size:11px;margin-top:16px}
+  .hero h1{font-size:clamp(38px,11vw,46px);line-height:1.12}.hero .desc{font-size:15px;margin-top:17px}
+  .actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:22px}.btn{width:100%;min-width:0;font-size:13px;min-height:53px;padding:11px 15px}.btn-phone{box-shadow:0 5px 0 var(--ink)}.btn-line{box-shadow:0 5px 0 var(--mint2)}
+  .trust-row{gap:6px}.trust-chip{font-size:9px;padding:5px 8px}
+  .hero-card{transform:none;box-shadow:7px 7px 0 var(--orange2);padding:12px}.hero-card-inner{min-height:0;padding:22px 18px}.hero-card h3{font-size:27px}
+  .hero-qr{grid-template-columns:82px 1fr}.hero-qr img{width:82px}
+  .heading{font-size:clamp(30px,9vw,39px)}.heading .mark:after,.hero h1 .mark:after,.final-card h2 .mark:after{height:10px;bottom:3px}.lead{font-size:14px}
+  .rate-card{padding:18px 14px;border-radius:20px}.rate-grid{grid-template-columns:1fr;gap:10px}.rate-arrow{transform:rotate(90deg);line-height:1}.rate-num{font-size:42px}.rate-callout{padding:16px}.rate-callout b{font-size:16px}
+  .check-card,.factor,.voice{padding:18px 16px;border-radius:17px;box-shadow:4px 4px 0 var(--shadow)}.check-card.dark,.factor.emphasis,.voice.dark{box-shadow:4px 4px 0 var(--orange)}
+  .factor-grid,.voice-grid{grid-template-columns:1fr}.voice-head{display:block}.voice-count{display:inline-block;margin-top:16px}.voice-head .lead{text-align:center}
+  .line-box{gap:28px}.line-qr-card{box-shadow:5px 5px 0 var(--mint2)}.line-copy h3{font-size:28px}.company-copy h3{font-size:28px}.company-data{font-size:11px}
+  .final{padding:54px 0 78px}.final-card{padding:28px 18px;box-shadow:6px 6px 0 var(--orange2)}.final-card h2{font-size:clamp(29px,8.8vw,38px)}.final-card p{font-size:13px}
+  .sticky{display:flex}.footer{padding-bottom:88px}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">お手紙を受け取ったワンルームオーナー様へ</div>
+      <div class="brand">ワンルームのモノサシ</div>
+      <h1><small>売る？持つ？を、数字で決める。</small>今売ったら、<br>ローンを返したあと<br><span class="mark">いくら残る？</span></h1>
+      <p class="desc">査定額だけでは、売り時は決まりません。<br>現在価格・ローン残高・保有コストを整理して、<strong>「売る」「持つ」「待つ」</strong>を手残りで比較します。</p>
+      <div class="actions">
+        <a class="btn btn-phone" href="tel:0363040897">☎ 今すぐ無料相談&nbsp; 03-6304-0897</a>
+        <a class="btn btn-line" href="https://lin.ee/TyskGIU" target="_blank" rel="noopener">公式LINEを追加する</a>
+      </div>
+      <div class="trust-row">
+        <span class="trust-chip">売却申込み不要</span>
+        <span class="trust-chip">「今は持つ」でもOK</span>
+        <span class="trust-chip">分からないところから相談可</span>
+      </div>
+      <div class="micro">電話はまだ早い方は、公式LINEで「手残り確認」「無料ガイド」から始められます。</div>
+    </div>
+
+    <aside class="hero-card">
+      <div class="hero-card-inner">
+        <div class="small">OFFICIAL LINE / NEXT STEP</div>
+        <h3>追加後は、<br><span>3つ</span>から選べます。</h3>
+        <div class="choice-list">
+          <div class="choice"><span class="num">1</span>LINEコールで相談</div>
+          <div class="choice"><span class="num">2</span>今売った場合の手残り確認</div>
+          <div class="choice"><span class="num">3</span>無料ガイド「今売る？あと3年持つ？」</div>
+        </div>
+        <a class="hero-qr" href="https://lin.ee/TyskGIU" target="_blank" rel="noopener">
+          <img src="assets/official_line_qr.png" alt="ワンルームのモノサシ 公式LINE QRコード">
+          <div><b>公式LINEはこちら</b><span>スマホはタップ、PCはQRから追加できます。</span></div>
+        </a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<div class="ticker"><div class="ticker-track">査定価格 <i>✦</i> ローン残高 <i>✦</i> 家賃 <i>✦</i> 管理費・修繕積立金 <i>✦</i> 管理契約 <i>✦</i> 金融機関の融資姿勢 <i>✦</i> 手残り</div></div>
+
+<section class="section">
+  <div class="wrap center">
+    <div class="kicker">WHY NOW?</div>
+    <h2 class="heading">購入時の前提を、<br><span class="mark">一度だけ更新。</span></h2>
+    <p class="lead">DMでお伝えした金融環境の変化。大事なのは「金利が上がった」ことより、自分のローンと残債の減り方が今どうなっているかです。</p>
+    <div class="rate-card">
+      <div class="rate-grid">
+        <div class="rate-box"><div class="rate-year">2016年7月8日</div><div class="rate-num">0.90%</div></div>
+        <div class="rate-arrow">→</div>
+        <div class="rate-box dark"><div class="rate-year">2026年8月発表</div><div class="rate-num">3.25%</div></div>
+      </div>
+      <div class="rate-note">出典：みずほ銀行「長期プライムレート」 ※個々の不動産投資ローン金利そのものを示すものではありません。</div>
+      <div class="rate-callout"><b>問題は、金利上昇そのものではありません。</b><p>「あと数年持てば残債が減るから得」という前提が、あなたのローンでも今なお成立しているかを確認することが重要です。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:#fff8ef">
+  <div class="wrap center">
+    <div class="kicker">30 SECOND CHECK</div>
+    <h2 class="heading">3つ、すぐ答えられますか？</h2>
+    <p class="lead">答えられないことが悪いのではなく、「何が分からないか」が分かることが最初の一歩です。</p>
+    <div class="check-grid">
+      <div class="check-card"><div class="tag">CHECK 01</div><h3>ローン残高</h3><p>現在のローン残高を10万円単位で把握している。</p></div>
+      <div class="check-card"><div class="tag">CHECK 02</div><h3>実質収支</h3><p>家賃だけでなく、管理費・修繕積立金まで含めて見ている。</p></div>
+      <div class="check-card dark"><div class="tag">CHECK 03</div><h3>手残り</h3><p>査定額ではなく、ローン返済後に口座へ残る金額を知っている。</p></div>
+    </div>
+    <div class="check-result">1つでも「分からない」があれば、数年前の査定額や購入時の説明だけで判断する前に、今の数字を確認する意味があります。</div>
+    <div class="actions" style="justify-content:center">
+      <a class="btn btn-phone" href="tel:0363040897">分からない項目を電話で相談</a>
+      <a class="btn btn-line" href="https://lin.ee/TyskGIU" target="_blank" rel="noopener">公式LINEから確認する</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap center">
+    <div class="kicker">4 FACTORS</div>
+    <h2 class="heading">査定価格が動く、<br><span class="mark">4つのモノサシ。</span></h2>
+    <p class="lead">築年数だけではありません。同じ部屋でも「いつ・どんな条件で売るか」で査定価格は変わります。</p>
+    <div class="factor-grid">
+      <div class="factor"><span class="index">01</span><h3>家賃</h3><p>今の家賃と市場家賃。投資家が見る収益性の入口です。</p></div>
+      <div class="factor"><span class="index">02</span><h3>管理費・修繕積立金</h3><p>家賃が上がっても、保有コストが上がればネット収支は変わります。</p></div>
+      <div class="factor"><span class="index">03</span><h3>賃貸管理契約</h3><p>集金代行・サブリースなど、契約条件や市場家賃との差を確認します。</p></div>
+      <div class="factor emphasis"><span class="index">04</span><h3>金融機関の融資姿勢</h3><p>買主が使える融資条件が変われば、「買える価格」そのものも変わります。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:#fffdf9">
+  <div class="wrap">
+    <div class="voice-head">
+      <div><div class="kicker">CUSTOMER VOICES</div><h2 class="heading" style="margin-bottom:10px">実際に相談された<br>オーナー様の声。</h2><p class="lead">売却を決めてから相談された方ばかりではありません。まず「今どうなっているか」を知るための相談です。</p></div>
+      <div class="voice-count"><strong>6</strong><span>VOICE PICKS</span></div>
+    </div>
+    <div class="voice-grid">
+      <article class="voice dark"><div class="meta">売却判断｜30代</div><strong>「いくらで売れるか」より「いくら残るか」でした。</strong><p>査定額だけでなく、ローン返済後の手残りまで整理して初めて判断材料が揃いました。</p></article>
+      <article class="voice"><div class="meta">金利・返済｜40代</div><strong>返済額が変わっていない＝影響がない、ではありませんでした。</strong><p>返済予定表を一緒に確認して、元金と利息の内訳まで理解できました。</p></article>
+      <article class="voice"><div class="meta">保有継続｜30代</div><strong>「長く持てば得」だけで考えていたことに気づきました。</strong><p>残債だけでなく、数年間の持ち出しや将来の売却価格も見る必要があると分かりました。</p></article>
+      <article class="voice"><div class="meta">管理費・修繕｜40代</div><strong>家賃しか見ていなかったので、本当の収支を把握できていませんでした。</strong><p>管理費や修繕積立金を含めて整理すると、購入時から条件が変わっていました。</p></article>
+      <article class="voice"><div class="meta">サブリース｜30代</div><strong>サブリースという言葉だけで判断していました。</strong><p>契約内容や市場家賃との差まで見ないと判断できないと分かりました。</p></article>
+      <article class="voice dark"><div class="meta">売却相談｜30代</div><strong>「売ってください」ではなく「まず数字を見ましょう」でした。</strong><p>「持つという結論でも大丈夫」と言われ、売却を決めていない状態でも相談しやすかったです。</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section line-section">
+  <div class="wrap center">
+    <div class="kicker">OFFICIAL LINE</div>
+    <h2 class="heading">電話はまだ早い方へ。<br><span class="mark">LINEなら5項目から。</span></h2>
+    <p class="lead">分からない項目があっても大丈夫です。確認方法から一緒に整理します。</p>
+    <div class="line-box">
+      <a class="line-qr-card" href="https://lin.ee/TyskGIU" target="_blank" rel="noopener">
+        <img src="assets/official_line_qr.png" alt="公式LINE QRコード">
+        <div class="qr-title">公式LINEを追加する</div>
+        <div class="qr-note">スマホはタップ、PCはQRを読み取ってください。</div>
+      </a>
+      <div class="line-copy" style="text-align:left">
+        <h3>「手残りを確認」を押したら、<br>この5項目だけ。</h3>
+        <p>全部揃っていなくても開始できます。</p>
+        <div class="flow">
+          <div class="flow-item"><div class="flow-num">1</div><div><b>物件名</b><span>マンション名をそのまま送信。</span></div></div>
+          <div class="flow-item"><div class="flow-num">2</div><div><b>家賃</b><span>現在の月額家賃。</span></div></div>
+          <div class="flow-item"><div class="flow-num">3</div><div><b>管理費＋修繕積立金</b><span>月額合計でOK。</span></div></div>
+          <div class="flow-item"><div class="flow-num">4</div><div><b>現在のローン残高</b><span>おおよそでもOK。</span></div></div>
+          <div class="flow-item"><div class="flow-num">5</div><div><b>賃貸管理契約形態</b><span>集金代行／サブリース／自主管理／分からない。</span></div></div>
+        </div>
+        <div class="actions"><a class="btn btn-line" href="https://lin.ee/TyskGIU" target="_blank" rel="noopener">公式LINEを追加する</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap center">
+    <div class="kicker">OPERATED BY CREZAC</div>
+    <h2 class="heading">運営会社について</h2>
+    <div class="company-grid">
+      <div class="company-logo"><img src="assets/crezac_logo.png" alt="株式会社クレザック ロゴ"></div>
+      <div class="company-copy" style="text-align:left"><h3>株式会社クレザック</h3><p>不動産仲介・買取・査定を行っています。「住まいのミカタ」を掲げ、メリットだけでなくデメリットもお伝えし、根拠のある提案を心がけています。</p><div class="company-data">代表取締役 山下純平<br>〒150-0032 東京都渋谷区鶯谷町19-19 第三叶ビル405<br>TEL 03-6304-0897 / FAX 03-6837-7862<br>東京都知事(1)第109643号</div><div class="actions"><a class="btn btn-line" href="privacy.html">プライバシーポリシー</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div class="final-card">
+      <div class="eyebrow">YOUR NEXT STEP</div>
+      <h2>売るかどうかは、<br><span class="mark">数字を見てから</span>決めればいい。</h2>
+      <p>今すぐ確認したい方はお電話へ。電話はまだ早い方は公式LINEから、手残り確認や無料ガイドをご利用ください。</p>
+      <div class="actions">
+        <a class="btn btn-dark" href="tel:0363040897">☎ 電話で無料相談 03-6304-0897</a>
+        <a class="btn btn-line" href="https://lin.ee/TyskGIU" target="_blank" rel="noopener">公式LINEを追加</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="wrap">ワンルームのモノサシ｜運営：株式会社クレザック<br>東京都知事(1)第109643号｜〒150-0032 東京都渋谷区鶯谷町19-19 第三叶ビル405｜TEL 03-6304-0897<br><a href="privacy.html">プライバシーポリシー</a></div></footer>
+
+<div class="sticky"><a class="btn btn-phone" href="tel:0363040897">☎ 電話相談</a><a class="btn btn-line" href="https://lin.ee/TyskGIU" target="_blank" rel="noopener">公式LINE</a></div>
+
+</body>
+</html>
